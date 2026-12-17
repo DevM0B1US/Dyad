@@ -1,0 +1,20 @@
+[package]
+name = "dyad-host"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "dyad"
+path = "src/main.rs"
+
+[dependencies]
+dyad-core = { path = "../core" }
+dyad-ui = { path = "../ui" }
+eframe = "0.38"
+egui = "0.38"
+anyhow = "1"
+libc = "0.2"
+wayland-client = "0.31"
+wayland-protocols = { version = "0.32", features = ["client"] }
+wayland-protocols-wlr = { version = "0.3", features = ["client"] }

@@ -1,0 +1,20 @@
+[package]
+name = "dyad-android"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lib]
+name = "dyad"
+crate-type = ["cdylib"]
+path = "src/lib.rs"
+
+[target.'cfg(target_os = "android")'.dependencies]
+dyad-core = { path = "../core" }
+dyad-ui = { path = "../ui" }
+eframe = { version = "0.38", default-features = false, features = ["android-native-activity", "glow", "default_fonts"] }
+egui = "0.38"
+egui_glow = "0.38"
+glow = "0.17"
+android-activity = "0.6"
+log = "0.4"
